@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>habitKIT — Build habits that stick</title>
+    <meta name="description" content="A minimal, focused habit tracker inspired by the science of habit formation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <div class="nav-logo">habitKIT</div>
+            <div class="nav-actions">
+                <span id="navHabitCount" class="nav-pill"></span>
+                <button class="btn btn-primary" id="navAddBtn" onclick="openAddHabitModal()">+ Add Habit</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <p class="hero-eyebrow">Your daily foundation</p>
+            <h1 class="hero-title">Tiny habits,<br><em>remarkable</em> results.</h1>
+            <p class="hero-subtitle">Track what matters. Build momentum. Become who you want to be — one day at a time.</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary btn-lg" onclick="openAddHabitModal()">Start Tracking</button>
+                <button class="btn btn-ghost btn-lg" onclick="scrollToTracker()">View tracker ↓</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar" id="statsBar">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="stat-value" id="totalHabits">0</div>
+                <div class="stat-label">Active Habits</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-value" id="todayCompletion">0%</div>
+                <div class="stat-label">Today's Progress</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-value" id="monthCompletion">0%</div>
+                <div class="stat-label">This Month</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <div class="stat-value" id="streakCount">0</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracker Section -->
+    <section class="tracker-wrapper" id="trackerSection">
+        <div class="tracker-container">
+
+            <!-- Section header -->
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h2 class="section-title">Your Habits</h2>
+                    <span class="date-chip" id="todayDate"></span>
+                </div>
+                <div class="section-header-right">
+                    <button class="btn btn-ghost btn-sm" onclick="exportData()">↓ Export</button>
+                    <button class="btn btn-primary btn-sm" onclick="openAddHabitModal()">+ Add Habit</button>
+                </div>
+            </div>
+
+            <!-- Month Selector -->
+            <div class="month-strip" id="monthSelector"></div>
+
+            <!-- Tracker Grid -->
+            <div class="tracker-section">
+                <div id="trackerContent"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="quote-inner">
+            <blockquote class="pull-quote">
+                "You do not rise to the level of your goals.<br>You fall to the level of your <em>systems</em>."
+            </blockquote>
+            <cite class="quote-author">— James Clear, Atomic Habits</cite>
+        </div>
+    </section>
+
+    <!-- Add Habit Modal -->
+    <div class="modal" id="addHabitModal">
+        <div class="modal-backdrop" onclick="closeAddHabitModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">New Habit</span>
+                <button class="modal-close" onclick="closeAddHabitModal()">✕</button>
+            </div>
+            <div class="form-group">
+                <label for="habitNameInput">Habit Name <span class="required">*</span></label>
+                <input type="text" id="habitNameInput" placeholder="e.g., Morning run, Read 20 pages…" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="habitDescInput">Why this habit?</label>
+                <textarea id="habitDescInput" placeholder="What will this habit help you become?" rows="3"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeAddHabitModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="addHabit()">Add Habit →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
